@@ -97,4 +97,4 @@ target_link_libraries(my_app PRIVATE imebridge::imebridge)
 
 ## ライセンス
 
-libimebridge は BSD Zero Clause License（SPDX 識別子 `0BSD`）で提供します。 [ライセンス本文](LICENSE)
+自作部分には [MIT](LICENSE-MIT) または [Apache-2.0](LICENSE-APACHE) を選べます。第三者の提供物にはそれぞれの条件が適用されます。[適用範囲](LICENSE)

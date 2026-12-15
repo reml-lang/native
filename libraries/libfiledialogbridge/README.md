@@ -144,3 +144,7 @@ FILEDIALOGBRIDGE_SAMPLE_DIR="$fixtures" \
 | シート表示中に Window B の `Close Other Window` を押す | 親の閉鎖でシートが閉じ、取消しが返る。`Show Other Window` で親を再表示すると再び開始できる |
 
 macOS 15.8.3 以外の OS バージョンと Intel Mac での実行は未検証です。DirectMusic Producer への組み込みは別タスクです。
+
+## ライセンス
+
+自作部分には [MIT](LICENSE-MIT) または [Apache-2.0](LICENSE-APACHE) を選べます。第三者の提供物にはそれぞれの条件が適用されます。[適用範囲](LICENSE)
