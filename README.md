@@ -2,7 +2,7 @@
 
 [日本語](README.ja.md) · [Build and test](docs/build.md) · [License](LICENSE)
 
-These C libraries provide text layout, drawing, GPU surfaces, game controller input and audio. Each library has its own CMake project. The top-level project builds selected libraries together. Neither path requires the Reml compiler or the IDE.
+These C libraries handle windows, input, text, graphics, audio, file replacement and path monitoring. Each library has its own CMake project. The top-level project builds selected libraries together. Neither path requires the Reml compiler or the IDE.
 
 ## First build
 
@@ -26,8 +26,18 @@ Set `NATIVE_LIBRARIES` to a quoted, semicolon-separated list of the names below.
 | [gamehost](libraries/libgamehost/README.md) | Receive frame and controller events and play sounds | Platform frameworks |
 | [audiohost](libraries/libaudiohost/README.md) | Stream PCM through a system or virtual device | miniaudio 0.11.26 |
 | [audiomix](libraries/libaudiomix/README.md) | Mix voices and process WAV data | miniaudio 0.11.26 |
+| [windowhost](libraries/libwindowhost/README.md) | Create windows and handle input | libcocoa |
+| [uisurface](libraries/libuisurface/README.md) | Present memory buffers | libcocoa (macOS backend) |
+| [imebridge](libraries/libimebridge/README.md) | Connect text editors to input methods | libcocoa (macOS backend) |
+| [uicomponents](libraries/libuicomponents/README.md) | Lay out and draw UI controls | C17 |
+| [accessibilitybridge](libraries/libaccessibilitybridge/README.md) | Expose UI state to assistive technology | AccessKit C + libcocoa (macOS backend) |
+| [filedialogbridge](libraries/libfiledialogbridge/README.md) | Open system file dialogs | libcocoa |
+| [atomicwrite](libraries/libatomicwrite/README.md) | Replace files atomically | libcocoa::darwin_files |
+| [pathwatch](libraries/libpathwatch/README.md) | Watch paths across file replacement | macOS (kqueue) |
 
 Selecting `draw` and `gpusurface` together adds the Ganesh bridge. Selecting both audio libraries links one miniaudio implementation. See [build configurations and tests](docs/build.md) for the required inputs. The individual library guides are in Japanese.
+
+Requirements above refer to macOS. Run standalone commands from the library directory. See [migration from the standalone repositories](docs/migration.md), [contributing](CONTRIBUTING.md) and [security reporting](SECURITY.md).
 
 ## Scope and licensing
 

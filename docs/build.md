@@ -47,3 +47,32 @@ ctest --test-dir build/audio --no-tests=error --output-on-failure
 ```
 
 The joint test renders a stereo pulse through a virtual device. No microphone or physical output is required. For a standalone build, use the individual library as the source directory, for example `cmake -S libraries/libaudiomix -B build/mix -DMINIAUDIO_DIR="$MINIAUDIO_DIR"`. Each standalone build supplies its own miniaudio implementation. Use the top-level build when linking the two together.
+
+## Desktop libraries on macOS
+
+Use a logged-in desktop session. Build [libcocoa at the tested revision](https://github.com/dolphilia/libcocoa/tree/2148a91b2f9530eeefd5011072951de15d933835) separately. Set `COCOA_SOURCE` to its checkout and `PREFIX` to an absolute install directory.
+
+```sh
+cmake -S "$COCOA_SOURCE" -B build/cocoa -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0
+cmake --build build/cocoa
+cmake --install build/cocoa --prefix "$PREFIX"
+cmake -S . -B build/input -DNATIVE_LIBRARIES="windowhost;imebridge" \
+  -DCMAKE_PREFIX_PATH="$PREFIX" -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0
+cmake --build build/input
+ctest --test-dir build/input --no-tests=error --output-on-failure
+```
+
+The joint test binds the input method client to the window's input view, focuses it and detaches it. For the interactive AppKit self-test, also set `IME_BUILD_EXAMPLES=ON`, `IME_BUILD_TESTS=ON` and `IME_TEST_MACOS_GUI=ON`. Bring the test window to the front if needed.
+
+Select `uisurface` with `UISURFACE_MACOS=ON` for native presentation. The macOS accessibility adapter needs `ACCESSIBILITYBRIDGE_MACOS=ON` and `accesskit_DIR` pointing to the extracted [AccessKit C 0.23.0](https://github.com/AccessKit/accesskit-c/releases/tag/0.23.0) package. The portable accessibility core does not require AccessKit. See the [library guide](../libraries/libaccessibilitybridge/README.md) for platform requirements.
+
+## Saving and monitoring files
+
+```sh
+cmake -S . -B build/files -DNATIVE_LIBRARIES="atomicwrite;pathwatch" \
+  -DCMAKE_PREFIX_PATH="$PREFIX" -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0
+cmake --build build/files
+ctest --test-dir build/files --no-tests=error --output-on-failure
+```
+
+On macOS, atomicwrite uses the external `libcocoa::darwin_files` target. On Linux and Windows, select `atomicwrite` alone and omit the macOS options. Only macOS offers `pathwatch`. The combined build runs a basic save test. Run the [standalone suite](../libraries/libatomicwrite/README.md) for fault and concurrent access tests.

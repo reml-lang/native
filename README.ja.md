@@ -2,7 +2,7 @@
 
 [English](README.md) ・ [ビルドと試験（英語）](docs/build.md) ・ [ライセンス](LICENSE)
 
-文字配置、描画、GPU 描画面、ゲームパッド入力、音声を扱う C ライブラリです。各ライブラリを単独で使うことも、必要なものを選んで一緒にビルドすることもできます。Reml コンパイラや IDE は不要です。
+窓と入力、文字配置、描画、音声、ファイルの保存と監視などを扱う C ライブラリです。各ライブラリを単独で使うことも、必要なものを選んで一緒にビルドすることもできます。Reml コンパイラや IDE は不要です。
 
 ## 最初のビルド
 
@@ -26,8 +26,18 @@ ctest --test-dir build/text --no-tests=error --output-on-failure
 | [gamehost](libraries/libgamehost/README.md) | フレーム通知、パッド入力、効果音 | OS のフレームワーク |
 | [audiohost](libraries/libaudiohost/README.md) | 実機と仮想機器での PCM 入出力 | miniaudio 0.11.26 |
 | [audiomix](libraries/libaudiomix/README.md) | 音声のミキシングと WAV 処理 | miniaudio 0.11.26 |
+| [windowhost](libraries/libwindowhost/README.md) | 窓の作成と入力イベント | libcocoa |
+| [uisurface](libraries/libuisurface/README.md) | メモリ上の描画内容の表示 | libcocoa (macOS 版) |
+| [imebridge](libraries/libimebridge/README.md) | テキスト編集と入力メソッドの接続 | libcocoa (macOS 版) |
+| [uicomponents](libraries/libuicomponents/README.md) | 部品の配置と描画 | C17 |
+| [accessibilitybridge](libraries/libaccessibilitybridge/README.md) | 支援技術への UI 状態の通知 | AccessKit C + libcocoa (macOS 版) |
+| [filedialogbridge](libraries/libfiledialogbridge/README.md) | ファイルを開く・保存するダイアログ | libcocoa |
+| [atomicwrite](libraries/libatomicwrite/README.md) | ファイルの置換保存 | libcocoa::darwin_files |
+| [pathwatch](libraries/libpathwatch/README.md) | 置換後も同じパスを監視 | macOS (kqueue) |
 
 `draw` と `gpusurface` を選ぶと Ganesh 接続もビルドします。音声2件を選ぶと miniaudio の実装を共有します。入力の指定方法は[構成別の手順](docs/build.md)を参照してください。
+
+依存欄は macOS 向けです。各ライブラリの README にある単独ビルドのコマンドは、そのディレクトリで実行します。[移行手順](docs/migration.md) ・ [開発と変更の提案](CONTRIBUTING.md) ・ [非公開報告の状況](SECURITY.md)
 
 ## 検証範囲とライセンス
 
