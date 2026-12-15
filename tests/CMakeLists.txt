@@ -40,3 +40,22 @@ if(TARGET draw_ganesh AND APPLE)
         set_tests_properties(draw_metal PROPERTIES TIMEOUT 30)
     endif()
 endif()
+
+if(APPLE AND TARGET windowhost::input AND TARGET imebridge::imebridge AND IME_ENABLE_MACOS)
+    native_test(window_ime window_ime.c windowhost::input imebridge::imebridge)
+    set_tests_properties(window_ime PROPERTIES RUN_SERIAL TRUE)
+endif()
+
+# The standalone atomicwrite project owns its full suite and install tests.
+if(TARGET atomicwrite::atomicwrite)
+    if(WIN32)
+        add_executable(atomicwrite_smoke ../libraries/libatomicwrite/tests/windows.c)
+        add_test(NAME atomicwrite.basic COMMAND atomicwrite_smoke basic)
+    else()
+        add_executable(atomicwrite_smoke ../libraries/libatomicwrite/tests/basic.c
+            ../libraries/libatomicwrite/tests/test_support.c)
+        add_test(NAME atomicwrite.replace COMMAND atomicwrite_smoke replace)
+    endif()
+    target_compile_features(atomicwrite_smoke PRIVATE c_std_17)
+    target_link_libraries(atomicwrite_smoke PRIVATE atomicwrite::atomicwrite)
+endif()

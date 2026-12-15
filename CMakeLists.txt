@@ -2,9 +2,12 @@ cmake_minimum_required(VERSION 3.24)
 project(reml_native LANGUAGES C)
 include(CTest)
 
-set(NATIVE_LIBRARIES "textlayout" CACHE STRING
-    "Semicolon-separated selection: textlayout, gpusurface, draw, gamehost, audiohost, audiomix")
-set(available textlayout gpusurface draw gamehost audiohost audiomix)
+set(available textlayout gpusurface draw gamehost audiohost audiomix
+    windowhost uisurface imebridge uicomponents accessibilitybridge filedialogbridge atomicwrite)
+if(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+    list(APPEND available pathwatch)
+endif()
+set(NATIVE_LIBRARIES "textlayout" CACHE STRING "Semicolon-separated selection: ${available}")
 if(NOT NATIVE_LIBRARIES)
     message(FATAL_ERROR "Select at least one library with NATIVE_LIBRARIES")
 endif()
@@ -41,6 +44,25 @@ if("draw" IN_LIST NATIVE_LIBRARIES)
     add_library(reskia UNKNOWN IMPORTED)
     set_target_properties(reskia PROPERTIES IMPORTED_LOCATION "${RESKIA_LIBRARY}"
         INTERFACE_INCLUDE_DIRECTORIES "${RESKIA_SOURCE_DIR}")
+endif()
+
+# These projects use their own test switches when embedded.
+if("imebridge" IN_LIST NATIVE_LIBRARIES)
+    option(IME_BUILD_TESTS "Build input method tests" ${BUILD_TESTING})
+endif()
+if("uisurface" IN_LIST NATIVE_LIBRARIES)
+    option(UISURFACE_BUILD_TESTS "Build surface tests" ${BUILD_TESTING})
+endif()
+if("accessibilitybridge" IN_LIST NATIVE_LIBRARIES)
+    option(ACCESSIBILITYBRIDGE_BUILD_TESTS "Build accessibility tests" ${BUILD_TESTING})
+endif()
+if("pathwatch" IN_LIST NATIVE_LIBRARIES)
+    option(PATHWATCH_BUILD_TESTS "Build path monitoring tests" ${BUILD_TESTING})
+endif()
+
+# Resolve the shared framework once for window and input targets.
+if(APPLE AND "windowhost" IN_LIST NATIVE_LIBRARIES AND NOT TARGET libcocoa::libcocoa)
+    find_package(libcocoa CONFIG REQUIRED)
 endif()
 
 # Add providers before consumers, regardless of the user's selection order.
